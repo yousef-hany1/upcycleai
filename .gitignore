@@ -1,0 +1,24 @@
+# API and backend: never upload
+api/
+app/
+backend/
+upcycleai-backend/
+db/
+local_data/
+scripts/
+*.db
+*.sql
+
+# Keys and passwords
+.env
+.env.*
+*.key
+*.pem
+secrets*
+
+# Tools and system files
+.venv/
+node_modules/
+__pycache__/
+.DS_Store
+*.zip
