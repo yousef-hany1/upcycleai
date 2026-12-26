@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>UpcycleAI prototype</title>
+<meta name="claude:search" content="Working phone prototype of UpcycleAI, a photo-based recycling and upcycling web app for Subang Jaya. Take or upload a photo and a small image model names the material on the device, then see the local bin rule, three ranked reuse ideas and real recycling places on a map. Deep green screens with lime buttons; a side panel starts demo situations.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0c2c22"><meta name="apple-mobile-web-app-title" content="UpcycleAI">
+<link rel="stylesheet" href="leaflet.css"><link rel="stylesheet" href="app.css">
+</head><body>
+<main>
+<section class="phone" aria-label="UpcycleAI app">
+ <div class="top" id="top"><b>UpcycleAI</b></div><ol class="steps" id="steps"></ol>
+ <div class="scr" id="scr" tabindex="-1"><h1>What are you holding?</h1></div>
+ <div class="toast" id="toast" role="status"></div>
+</section>
+<aside>
+ <h1>UpcycleAI prototype</h1>
+ <p id="mode"></p>
+ <div id="demo"></div>
+ <details><summary>What is real, and what is not</summary>
+  <ul>
+   <li><b>Real:</b> the photo check. A MobileNetV2 model runs on this device. It scored 88.6% on 985 test photos it had not seen, from TrashNet and RealWaste.</li>
+   <li><b>Real:</b> the bin rules and 20 places, from the backend data checked on 2 December 2026.</li>
+   <li><b>Not yet:</b> the model has not learned wood, so wood is chosen by hand. It can also be wrong on items outside its six materials.</li>
+   <li><b>Sample:</b> the reuse ideas and their scores, until the checked idea bank and ranking model are connected. Ratings are not saved.</li>
+  </ul>
+ </details>
+ <p class="mut sm">Sample photos: TrashNet (Thung and Yang, MIT licence) and RealWaste (Single et al., 2023, CC BY-NC-SA 4.0). Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+</aside>
+</main>
+<script src="samples.js"></script><script src="data.js"></script><script src="ideas.js"></script><script src="leaflet.js"></script><script src="classifier.js"></script><script src="app.js"></script>
+</body></html>
